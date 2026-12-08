@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test</title>
+<link rel="stylesheet" href="viewer.css?v=16">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="smg-app">
+  <aside id="views-panel" class="collapsed">
+    <button class="panel-title panel-toggle" type="button" aria-expanded="false" aria-controls="views-list" title="Show / hide views">
+      <span class="pt-text">Views</span><span class="pt-icon" aria-hidden="true"></span>
+    </button>
+    <div id="views-list" class="panel-body"></div>
+  </aside>
+  <main id="stage">
+    <div id="paper">
+      <div id="bglayer"></div>
+      <canvas id="c3d"></canvas>
+      <svg id="leaders"></svg>
+      <div id="overlay"></div>
+    </div>
+    <div id="toolbar">
+      <button data-act="prev" title="Previous view">&#9664;</button>
+      <button data-act="home" title="Home">&#8962;</button>
+      <button data-act="next" title="Next view">&#9654;</button>
+      <button data-act="fit" title="Zoom to fit">&#9974;</button>
+      <span id="view-name"></span>
+    </div>
+    <div id="tooltip"></div>
+    <div id="loading"><div class="bar"><div></div></div><span>Loading…</span></div>
+  </main>
+  <aside id="bom-panel" class="collapsed">
+    <button class="panel-title panel-toggle" type="button" aria-expanded="false" aria-controls="bom-body" title="Show / hide BOM">
+      <span class="pt-text">BOM</span><span class="pt-icon" aria-hidden="true"></span>
+    </button>
+    <div id="bom-body" class="panel-body">
+    <table id="bom"><thead><tr><th>ID</th><th>Part number</th><th>Description</th><th>Qty</th></tr></thead><tbody></tbody></table>
+    </div>
+  </aside>
+</div>
+<script type="module" src="viewer.js?v=16"></script>
+</body>
+</html>
