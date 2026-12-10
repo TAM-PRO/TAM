@@ -942,7 +942,8 @@ $('bLoad').onclick = () => toggleLib();
 $('file').onchange = (e) => { loadFile(e.target.files[0]); e.target.value = ''; };
 $('bReset').onclick = resetAll;
 $('bFlip').onclick = async () => {
-  facing = facing === 'environment' ? 'user' : 'environment';
+  cameraPausedForAR = false;
+  if (stream) facing = facing === 'environment' ? 'user' : 'environment';   // בלי מצלמה פעילה הכפתור רק מפעיל אותה
   $('bFreeze').classList.remove('on');
   if (await startCamera()) toast(facing === 'user' ? 'מצלמה קדמית' : 'מצלמה אחורית');
 };
@@ -1177,7 +1178,24 @@ async function exportUSDZ() {
   return { blob: new Blob([data], { type: 'model/vnd.usdz+zip' }), size: box.getSize(new THREE.Vector3()) };
 }
 
+// ה-AR של אפל צריך את המצלמה לעצמו. כל עוד הדף מחזיק בה, לשונית ה-AR שם אפורה.
+let cameraPausedForAR = false;
+function resumeCameraAfterAR() {
+  if (!cameraPausedForAR || document.visibilityState !== 'visible' || !$('ql').hidden) return;
+  cameraPausedForAR = false;
+  startCamera();
+}
+document.addEventListener('visibilitychange', () => setTimeout(resumeCameraAfterAR, 400));
+addEventListener('focus', () => setTimeout(resumeCameraAfterAR, 400));
+addEventListener('pageshow', () => setTimeout(resumeCameraAfterAR, 400));
+
 async function openQuickLook() {
+  if (stream) {
+    cameraPausedForAR = true;
+    stopCamera();
+    video.srcObject = null;
+    setStatus('', 'המצלמה שוחררה ל-AR');
+  }
   toast('מכין את המודל ל-AR…');
   try {
     const { blob, size } = await exportUSDZ();
@@ -1192,8 +1210,9 @@ async function openQuickLook() {
     toast('לא ניתן להכין את המודל הזה ל-AR');
   }
 }
-$('qlClose').onclick = () => ($('ql').hidden = true);
-$('qlLink').addEventListener('click', () => setTimeout(() => ($('ql').hidden = true), 500));
+$('qlClose').onclick = () => { $('ql').hidden = true; resumeCameraAfterAR(); };
+// אחרי הלחיצה משאירים את המצלמה כבויה כמה שניות, כדי שהיא לא תחזור לפני שה-AR נפתח
+$('qlLink').addEventListener('click', () => setTimeout(() => { $('ql').hidden = true; }, 4000));
 
 $('bAR').onclick = async () => {
   const xrOk = navigator.xr && (await navigator.xr.isSessionSupported('immersive-ar').catch(() => false));
