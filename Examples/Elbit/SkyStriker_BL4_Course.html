@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>SkyStriker System Training Course - Syllabus</title>
 <style>
 /* Roboto, SIL Open Font License 1.1 */
@@ -108,6 +108,110 @@ nav #edit.on{background:#F2C230;color:#14202E}
 nav #msg{margin-left:14px;color:var(--ink)}
 nav #count{margin:0 14px 0 auto;font-variant-numeric:tabular-nums}
 
+/* Touch tablets held sideways: the slide grows to fill the whole screen */
+.tall .cover .slot{height:calc(100% - 188px)}
+.tall .day .slot{height:460px}
+.tall .day li button{padding:26px 10px}.tall .day li b{font-size:28px}
+.tall .team{height:480px}.tall .team li{padding:26px 0;font-size:26px}
+.tall .main li{font-size:29px;padding:23px 0}
+.tall .ses .slot{height:300px}
+.tall .why p{font-size:25px;max-height:none}.tall .ses.pic .why p{font-size:23px;max-height:none}
+
+.sheet{display:contents}
+.sheet .act{order:4}
+nav #msg{order:1}nav #count{order:2}nav [data-step]{order:3}
+nav #menu{display:none}
+.blk em{display:none;font-style:normal}
+
+/* Phones and upright tablets: real text sizes, content scrolls inside the slide */
+@media screen{
+.flow{position:fixed!important;inset:0;left:0!important;top:0!important;width:auto!important;height:auto!important;
+--nav:calc(52px + env(safe-area-inset-bottom));padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.flow .slide{inset:0 env(safe-area-inset-right) var(--nav) env(safe-area-inset-left);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.flow nav{height:var(--nav);padding:0 8px env(safe-area-inset-bottom);font-size:15px}
+.flow nav button{height:51px;padding:0 10px;white-space:nowrap}
+.flow nav #count{margin-right:4px}
+
+.flow .cover{flex-direction:row}
+.flow .cover .slot{height:auto;flex:0 0 54%}
+.flow .cover .txt{flex:1;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px 28px;gap:16px;border-top:0;border-left:6px solid var(--green)}
+.flow .cover h1{font-size:clamp(30px,5.4vw,52px)}
+.flow .cover p{font-size:17px;width:auto}
+.flow .pad{padding:26px 28px 28px}
+.flow .pad h2{font-size:30px;padding-left:14px}
+.flow .two{gap:20px;margin-top:24px}
+.flow .team{height:auto;padding:22px 24px}
+.flow .team h3{font-size:25px}.flow .team ul{margin-top:12px}
+.flow .team li{font-size:18px;padding:13px 0;gap:12px}.flow .team li b{width:54px}
+.flow .key{position:static;font-size:15px;margin-top:12px}
+.flow .week{grid-template-columns:44px repeat(5,1fr);gap:0 6px;margin-top:16px;flex:none}
+.flow .week .hd{font-size:13px;line-height:1.15}.flow .week h3{font-size:19px}
+.flow .week .lane span{font-size:14px}
+.flow .blk{font-size:14px;padding:6px 8px;border-left-width:3px}
+.flow .lunch{left:50px;font-size:14px}
+.flow .day .side{width:42%}
+.flow .day .slot{height:auto;flex:1 1 50%;min-height:120px}
+.flow .day .txt{flex:none;padding:18px 24px}
+.flow .day h2{font-size:44px}.flow .day h3{font-size:21px;margin-top:6px}.flow .day p{font-size:16px;margin-top:4px}
+.flow .day ul{padding:10px 24px;align-self:auto;margin:auto 0}
+.flow .day li button{padding:12px 4px}
+.flow .day li b{font-size:19px}.flow .day .num,.flow .day .num small{font-size:16px}
+.flow .head{height:auto;padding:18px 28px 20px}
+.flow .meta{font-size:15px;gap:4px 18px;padding-left:18px;flex-wrap:wrap}
+.flow .head h2{font-size:27px;border-left-width:5px;padding-left:13px;margin-top:6px}
+.flow .cols{grid-template-columns:1fr 1.15fr;gap:32px;padding:12px 28px 28px}
+.flow .main li{font-size:18px;padding:12px 0}
+.flow .ses .slot{height:auto;aspect-ratio:2.17;margin-top:12px}
+.flow .why h3{font-size:19px;padding:12px 0 4px}
+.flow .why p,.flow .ses.pic .why p{font-size:17px;line-height:1.5;max-height:none;overflow:visible}
+
+/* Upright: one column */
+.st .cover{flex-direction:column}
+.st .cover .slot{flex:none;aspect-ratio:1.36}
+.st .cover .txt{gap:20px;padding:26px 40px 30px;border-left:0;border-top:6px solid var(--green)}
+.st .day{flex-direction:column}
+.st .day .side{width:auto}
+.st .day .slot{flex:none;height:auto;aspect-ratio:1.75}
+.st .day ul{flex:none;padding:14px 28px 28px;margin:0}
+.st .cols{grid-template-columns:1fr;gap:18px}
+.flow.st:not(.nar) .cover h1{font-size:60px}.flow.st:not(.nar) .cover p{font-size:22px}
+.flow.st:not(.nar) .day h2{font-size:64px}.flow.st:not(.nar) .day h3{font-size:28px}.flow.st:not(.nar) .day p{font-size:19px}
+.flow.st:not(.nar) .day .txt{padding:26px 40px}.flow.st:not(.nar) .day ul{padding:20px 40px}
+.flow.st:not(.nar) .day li b{font-size:24px}.flow.st:not(.nar) .day li button{padding:17px 4px}
+.flow.st:not(.nar) .head{padding:34px 40px}.flow.st:not(.nar) .head h2{font-size:38px}.flow.st:not(.nar) .meta{font-size:18px}
+.flow.st:not(.nar) .cols{padding:14px 40px 40px;gap:26px}.flow.st:not(.nar) .main li{font-size:24px;padding:18px 0}
+.flow.st:not(.nar) .why h3{font-size:23px}.flow.st:not(.nar) .why p{font-size:21px}
+.flow.st:not(.nar) .two{grid-template-columns:1fr}.flow.st:not(.nar) .team li{font-size:22px;padding:17px 0}.flow.st:not(.nar) .team li b{width:70px}
+
+/* Phone upright */
+.nar .cover .txt{padding:22px 20px 26px}
+.nar .cover h1{font-size:34px}.nar .cover p{font-size:17px}
+.nar .pad{padding:22px 20px 24px}.nar .pad h2{font-size:26px}
+.nar .two{grid-template-columns:1fr}
+.nar .week{display:flex;flex-direction:column}
+.nar .week>*{order:calc(var(--n)*2)}
+.nar .week>:first-child,.nar .week .lane.times,.nar .week .lunch{display:none}
+.nar .week .hd{height:auto;font-size:16px;padding:20px 0 8px}
+.nar .week .hd h3{font-size:22px}
+.nar .week .lane{height:auto;order:calc(var(--n)*2 + 1);display:grid;gap:6px}
+.nar .week .blk{position:static;height:auto!important;font-size:17px;padding:12px;display:flex;gap:14px;align-items:baseline}
+.nar .blk em{display:block;font-size:15px;flex:none;opacity:.85}
+.nar .day .txt{padding:16px 20px 18px}.nar .day ul{padding:6px 20px 20px}
+.nar .head{padding:16px 20px 18px}.nar .head h2{font-size:25px}
+.nar .cols{padding:4px 20px 28px}
+.nar nav{justify-content:space-between}
+.nar nav button{padding:0 16px;font-size:16px}
+.nar nav #menu{display:block;order:3}
+.nar nav #count{margin:0;order:2}
+.nar nav [data-step="-1"]{order:1}.nar nav [data-step="1"]{order:4}
+.nar .sheet{display:none;position:absolute;left:0;right:0;bottom:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,35,73,.18);grid-template-columns:repeat(2,1fr);padding:8px}
+.nar .open .sheet{display:grid}
+.nar .sheet button{height:48px}
+.flow nav #msg:empty{display:none}
+.flow nav #msg:not(:empty){position:absolute;left:0;right:0;bottom:100%;margin:0;padding:8px 16px;background:var(--deep);color:#fff;font-size:15px}
+.nar .open #msg{display:none}
+}
+
 @media print{
 @page{size:1280px 720px;margin:0}
 html,body{height:auto;overflow:visible;background:#fff}
@@ -196,9 +300,9 @@ return `<div class="team ${p}"><h3>${TEAM[p]}: ${sum} hours</h3><ul>${DAYS.map((
 add("pad",`<h2>Three days on the system, then two days of engineering</h2><div class="two">${team("sys")}${team("eng")}</div>`,0);
 
 add("pad",`<h2>The week: four sessions a day</h2><div class="key"><i></i>Solid blocks are hands-on labs</div>
-<div class="week"><div class="hd"></div>${DAYS.map((d,n)=>`<div class="hd ${d.p}"><h3>Day ${n+1}</h3>${d.t}</div>`).join("")}
-<div class="lane">${SLOTS.map(s=>`<span style="top:${hr(s[0])*59}px">${s[0]}</span>`).join("")}</div>
-${DAYS.map((d,n)=>`<div class="lane ${d.p}">${d.s.map((s,i)=>`<button class="blk ${s[2]=="Hands-on Lab"?"solid":""}" data-go="${at(n,i)}" style="${box(i,59)}">${s[0]}</button>`).join("")}</div>`).join("")}
+<div class="week"><div class="hd"></div>${DAYS.map((d,n)=>`<div class="hd ${d.p}" style="--n:${n+1}"><h3>Day ${n+1}</h3>${d.t}</div>`).join("")}
+<div class="lane times">${SLOTS.map(s=>`<span style="top:${hr(s[0])*59}px">${s[0]}</span>`).join("")}</div>
+${DAYS.map((d,n)=>`<div class="lane ${d.p}" style="--n:${n+1}">${d.s.map((s,i)=>`<button class="blk ${s[2]=="Hands-on Lab"?"solid":""}" data-go="${at(n,i)}" style="${box(i,59)}"><em>${SLOTS[i][0]}</em>${s[0]}</button>`).join("")}</div>`).join("")}
 <div class="lunch" style="top:${74+4*59+18}px">Lunch, 12:30&ndash;13:30</div></div>`,1);
 
 DAYS.forEach((d,n)=>{
@@ -208,7 +312,7 @@ d.s.forEach((s,i)=>{const id=`d${n+1}s${i+1}`;add("ses "+d.p,`<div class="head">
 <div class="cols main"><ul>${s[3].map(x=>`<li>${x}</li>`).join("")}</ul><div>${slot(id)}<div class="why"><h3>Explanation</h3><p data-note="${id}" aria-label="Explanation"></p></div></div></div>`,n+2)});
 });
 
-stage.innerHTML=out.join("")+`<nav aria-label="Slides"><button data-go="0">Start</button><button data-go="2">Week</button>${DAYS.map((d,n)=>`<button class="${d.p}" data-go="${at(n)}">Day ${n+1}</button>`).join("")}<span id="msg" role="status"></span><span id="count"></span><button data-step="-1">Back</button><button data-step="1">Next</button><button id="edit">Edit</button><button id="save">Save</button><button id="full">Full screen</button></nav>`;
+stage.innerHTML=out.join("")+`<nav aria-label="Slides"><div class="sheet" id="sheet"><button data-go="0">Start</button><button data-go="2">Week</button>${DAYS.map((d,n)=>`<button class="${d.p}" data-go="${at(n)}">Day ${n+1}</button>`).join("")}<button class="act" id="edit">Edit</button><button class="act" id="save">Save</button><button class="act" id="full">Full screen</button></div><span id="msg" role="status"></span><span id="count"></span><button data-step="-1">Back</button><button id="menu" aria-expanded="false" aria-controls="sheet">Menu</button><button data-step="1">Next</button></nav>`;
 const slides=[...document.querySelectorAll(".slide")], tabs=[...document.querySelectorAll("nav [data-go]")];
 let cur=0,dirty=false,editing=false;
 
@@ -246,15 +350,35 @@ addEventListener("drop",e=>{e.preventDefault();const t=e.target.closest(".slot")
 addEventListener("paste",e=>{const f=e.clipboardData.files[0];if(editing&&f&&here()){e.preventDefault();put(here(),f)}});
 
 function go(n){cur=Math.max(0,Math.min(slides.length-1,n));
-slides.forEach((s,i)=>s.classList.toggle("on",i==cur));
+slides.forEach((s,i)=>s.classList.toggle("on",i==cur));slides[cur].scrollTop=0;
 tabs.forEach((b,i)=>b.classList.toggle("on",i==tab[cur]));
 $("#count").textContent=`${cur+1} / ${slides.length}`;
 try{history.replaceState(null,"","#"+(cur+1))}catch(e){}}
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
-function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
+// Below 78% scale the text would be too small, so the slide switches to the phone and tablet layout
+function fit(){const a=document.activeElement;if(a&&a.isContentEditable)return;
+const E=document.documentElement,w=E.clientWidth,h=E.clientHeight,k=Math.min(w/1280,h/720),flow=k<.78,tall=!flow&&matchMedia("(pointer:coarse)").matches,c=stage.classList;
+c.toggle("flow",flow);c.toggle("st",flow&&(w<700||h>w));c.toggle("nar",flow&&w<700);c.toggle("tall",tall&&h/k>800);
+stage.style.cssText=flow?"":(tall?`width:${w/k}px;height:${h/k}px;`:"")+`transform:scale(${k}) translate(-50%,-50%)`}
+addEventListener("beforeprint",()=>{stage.classList.remove("flow","st","nar","tall");stage.style.cssText=""});addEventListener("afterprint",fit);
+const menu=on=>{$("nav").classList.toggle("open",on);$("#menu").setAttribute("aria-expanded",on)};
+if(!document.fullscreenEnabled)$("#full").hidden=true;
+
+// True while the element under the pointer still has room to scroll in that direction
+const room=(el,d)=>{for(;el&&el!=stage&&el.nodeType==1;el=el.parentNode){const o=getComputedStyle(el).overflowY;
+if((o=="auto"||o=="scroll")&&(d>0?el.scrollTop+el.clientHeight<el.scrollHeight-2:el.scrollTop>2))return true}return false};
+// Mouse wheel: one page per notch. Touchpad momentum after a page turn is ignored
+let wAt=0,wTurn=-1e3,wRoll=-1e3,wPrev=0;
+addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+const t=e.timeStamp,d=Math.abs(e.deltaY)*(e.deltaMode?40:1),gap=t-wAt,p=wPrev;wAt=t;wPrev=d;
+if(room(e.target,e.deltaY)){wRoll=t;return}
+e.preventDefault();
+if(t-wTurn<420||t-wRoll<300)return;
+if(gap>120?d<3:!(d==p&&d>=50||d>p*1.5+10))return;
+wTurn=t;go(cur+(e.deltaY>0?1:-1))},{passive:false});
 addEventListener("resize",fit);
 addEventListener("hashchange",()=>go(parseInt(location.hash.slice(1))-1||0));
-addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.do)return;if(e.detail)b.blur();
+addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id=="menu")return menu(!$("nav").classList.contains("open"));menu(false);if(!b)return;if(b.dataset.do)return;if(e.detail)b.blur();
 if(b.id=="full")full();else if(b.id=="edit")edit(!editing);else if(b.id=="save")save();else go(b.dataset.step?cur+ +b.dataset.step:+b.dataset.go)});
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.code=="KeyS"){e.preventDefault();return save()}
 if(e.target.isContentEditable){if(e.key=="Escape")e.target.blur();return}
@@ -266,8 +390,12 @@ else if(["ArrowLeft","ArrowUp","PageUp"].includes(k))go(cur-1);
 else if(k=="Home")go(0);else if(k=="End")go(slides.length-1);
 else if(k>="1"&&k<="5")go(at(k-1));else if(e.code=="KeyF")full();else return;
 e.preventDefault()});
-let x0;addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
-addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(cur+(d<0?1:-1))});
+// Swipe sideways to turn a page; swipe up or down does the same when the page has nothing left to scroll
+let sw=null;addEventListener("touchstart",e=>{const p=e.touches[0],el=e.target;
+sw=e.touches.length>1||el.isContentEditable||el.closest("nav")||window.visualViewport&&visualViewport.scale>1.05?null:{x:p.clientX,y:p.clientY,up:!room(el,1),down:!room(el,-1)}},{passive:true});
+addEventListener("touchend",e=>{if(!sw||e.touches.length)return;const p=e.changedTouches[0],x=p.clientX-sw.x,y=p.clientY-sw.y,q=sw;sw=null;
+if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)go(cur+(x<0?1:-1));
+else if(Math.abs(y)>70&&Math.abs(y)>Math.abs(x)*1.5&&(y<0?q.up:q.down))go(cur+(y<0?1:-1))});
 fit();go(parseInt(location.hash.slice(1))-1||0);
 </script>
 </body>
